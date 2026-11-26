@@ -35,11 +35,13 @@ router.on('navigate', () => {
         return;
     }
     window.fbq?.('track', 'PageView');
+    window.dataLayer?.push({ event: 'inertia_page_view', page_path: window.location.pathname });
 });
 
 document.addEventListener('click', (event) => {
     const link = event.target.closest?.('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
     if (link) {
         window.fbq?.('track', 'Contact', { content_name: 'WhatsApp' });
+        window.dataLayer?.push({ event: 'whatsapp_click', link_url: link.href });
     }
 });

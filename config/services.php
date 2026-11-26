@@ -28,6 +28,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'google' => [
+        'gtm_id' => env('GTM_ID'),
+    ],
+
     'meta' => [
         'pixel_id' => env('META_PIXEL_ID'),
     ],
