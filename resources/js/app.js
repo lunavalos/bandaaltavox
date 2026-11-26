@@ -1,7 +1,7 @@
 import '../css/app.css';
 import './bootstrap';
 
-import { createInertiaApp } from '@inertiajs/vue3';
+import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
@@ -24,4 +24,22 @@ createInertiaApp({
     progress: {
         color: '#4B5563',
     },
+});
+
+// Meta Pixel: PageView en navegaciones SPA (la carga inicial ya la registra el snippet)
+// y evento "Contact" en cada clic a un enlace de WhatsApp.
+let isFirstNavigation = true;
+router.on('navigate', () => {
+    if (isFirstNavigation) {
+        isFirstNavigation = false;
+        return;
+    }
+    window.fbq?.('track', 'PageView');
+});
+
+document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (link) {
+        window.fbq?.('track', 'Contact', { content_name: 'WhatsApp' });
+    }
 });
